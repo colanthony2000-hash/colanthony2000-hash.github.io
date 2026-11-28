@@ -39,6 +39,12 @@ document.addEventListener('click', (event) => {
   }
 
   const conversionEvent = link.dataset.analyticsEvent;
+  if (conversionEvent === 'product_primary_click') {
+    trackJeneconkEvent('product_primary_click', {
+      product_name: link.dataset.product || 'unspecified',
+      link_location: window.location.pathname
+    });
+  }
   if (conversionEvent === 'desk_card_request') {
     trackJeneconkEvent('desk_card_request', {
       link_location: window.location.pathname
@@ -80,6 +86,43 @@ if (navToggle && nav) {
     const isOpen = nav.classList.toggle('is-open');
     navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+const toolTabs = [...document.querySelectorAll('[data-tool-tab]')];
+const toolPanels = [...document.querySelectorAll('[data-tool-panel]')];
+if (toolTabs.length && toolPanels.length) {
+  const selectTool = (tab, moveFocus = false) => {
+    toolTabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      item.classList.toggle('is-active', active);
+    });
+    toolPanels.forEach((panel) => {
+      const active = panel.dataset.toolPanel === tab.dataset.toolTab;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    if (moveFocus) tab.focus();
+    trackJeneconkEvent('product_tab_changed', {
+      product_name: tab.dataset.toolTab,
+      link_location: window.location.pathname
+    });
+  };
+
+  toolTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTool(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % toolTabs.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + toolTabs.length) % toolTabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = toolTabs.length - 1;
+      if (next === undefined) return;
+      event.preventDefault();
+      selectTool(toolTabs[next], true);
+    });
   });
 }
 
