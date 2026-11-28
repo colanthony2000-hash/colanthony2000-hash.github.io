@@ -39,6 +39,12 @@ document.addEventListener('click', (event) => {
   }
 
   const conversionEvent = link.dataset.analyticsEvent;
+  if (conversionEvent === 'product_primary_click') {
+    trackJeneconkEvent('product_primary_click', {
+      product_name: link.dataset.product || 'unspecified',
+      link_location: window.location.pathname
+    });
+  }
   if (conversionEvent === 'desk_card_request') {
     trackJeneconkEvent('desk_card_request', {
       link_location: window.location.pathname
@@ -81,6 +87,70 @@ if (navToggle && nav) {
     navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     navToggle.setAttribute('aria-expanded', String(isOpen));
   });
+  nav.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open navigation');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open navigation');
+    navToggle.focus();
+  });
+}
+
+const productTabs = [...document.querySelectorAll('[data-product-tab]')];
+const productPanels = [...document.querySelectorAll('[data-product-panel]')];
+if (productTabs.length && productPanels.length) {
+  const selectProductTab = (tab, moveFocus = false) => {
+    productTabs.forEach((item) => {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    productPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.productPanel !== tab.dataset.productTab;
+    });
+    if (moveFocus) tab.focus();
+    trackJeneconkEvent('product_tab_changed', {
+      product_name: tab.dataset.productTab,
+      link_location: window.location.pathname
+    });
+  };
+
+  productTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectProductTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % productTabs.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + productTabs.length) % productTabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = productTabs.length - 1;
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      selectProductTab(productTabs[nextIndex], true);
+    });
+  });
+}
+
+const revealTargets = document.querySelectorAll('[data-jc-reveal]');
+if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((target) => {
+    target.classList.add('jc-reveal');
+    revealObserver.observe(target);
+  });
+} else {
+  revealTargets.forEach((target) => target.classList.add('is-visible'));
 }
 
 const updateHeader = () => {
