@@ -149,7 +149,7 @@
 }
 .home-proof-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  grid-template-columns:repeat(5,minmax(0,1fr));
   align-items:center;
   gap:0;
   padding-top:20px;
@@ -179,9 +179,10 @@
   line-height:1.4;
 }
 .home-proof-grid>p {
-  max-width:210px;
+  grid-column:1/-1;
+  max-width:none;
   margin:0;
-  padding-left:22px;
+  padding:12px 0 0;
   color:#77828a;
   font-size:10px;
   line-height:1.45;
@@ -607,12 +608,7 @@
   .home-proof-grid {
     grid-template-columns:repeat(3,minmax(0,1fr));
   }
-  .home-proof-grid>p {
-    grid-column:1/-1;
-    max-width:none;
-    padding:12px 0 0;
-    text-align:center;
-  }
+  .home-proof-grid>p { text-align:center; }
   .home-process-list {
     grid-template-columns:repeat(3,minmax(0,1fr));
     row-gap:24px;
