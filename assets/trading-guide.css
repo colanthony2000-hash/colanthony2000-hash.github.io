@@ -1,0 +1,116 @@
+/* Market structure guide: concept cards, diagrams and product section */
+.concept {
+  margin: 34px 0 40px;
+  padding: 26px 26px 10px;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  background: #fff;
+}
+.concept h3 { margin-top: 0; }
+.concept .concept-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef3f9;
+  color: #183660;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pros-cons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.pros-cons > div {
+  padding: 16px 18px;
+  border-radius: 8px;
+}
+.pros-cons .pros { background: #effaf3; border: 1px solid #cdebd7; }
+.pros-cons .cons { background: #fdf2f2; border: 1px solid #f3d0d0; }
+.pros-cons strong { display: block; margin-bottom: 6px; color: #10213a; }
+.pros-cons ul { margin: 0; padding-left: 18px; }
+.pros-cons li { font-size: 15.5px !important; line-height: 1.6 !important; }
+.concept-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 10px 0 18px;
+}
+.concept-row dt { color: #10213a; font-weight: 800; font-size: 15px; }
+.concept-row dd { margin: 0; color: #354052; font-size: 16px; line-height: 1.65; }
+.mapper-says {
+  margin: 4px 0 18px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #0d1b2a;
+  color: #e8edf3;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.mapper-says b { color: #d4a72c; }
+.guide-figure {
+  margin: 22px 0 26px;
+  padding: 16px;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.guide-figure svg { display: block; width: 100%; height: auto; }
+.guide-figure figcaption { margin-top: 10px; color: #5c6777; font-size: 14px; line-height: 1.55; }
+.term-table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 15px; }
+.term-table th, .term-table td { padding: 11px 12px; border-bottom: 1px solid #e2e7ee; text-align: left; vertical-align: top; line-height: 1.55; }
+.term-table th { background: #f1f5f9; color: #10213a; font-weight: 800; }
+.table-wrap { overflow-x: auto; }
+.product-band {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  margin: 40px 0;
+  padding: 26px;
+  border-radius: 12px;
+  background: #0d1b2a;
+  color: #e8edf3;
+}
+.product-band img { width: 100%; height: auto; border-radius: 8px; }
+.product-band h2 { margin: 0 0 10px !important; color: #fff; font-size: 28px !important; }
+.product-band p, .product-band li { color: #c8d4e0 !important; font-size: 16px !important; }
+.product-band .eyebrow { color: #d4a72c; }
+.product-band .btn-secondary { background: transparent; color: #fff; border-color: #4b6584; }
+.guide-side-card.mapper-card { background: #0d1b2a; border-color: #0d1b2a; }
+.guide-side-card.mapper-card strong { color: #fff; }
+.guide-side-card.mapper-card p { color: #c8d4e0; }
+.guide-side-card.mapper-card img { width: 100%; height: auto; border-radius: 6px; margin: 4px 0 12px; }
+@media (max-width: 760px) {
+  .pros-cons, .product-band { grid-template-columns: 1fr; }
+  .concept-row { grid-template-columns: 1fr; }
+  .product-band img { max-width: 260px; }
+}
+.guide-article .mapper-says { color: #e8edf3; }
+.guide-article .product-band p, .guide-article .product-band li { color: #c8d4e0; }
+.mistake-list { padding-left: 20px; }
+.guide-article .btn { text-decoration: none; }
+/* hero */
+.ms-hero { background: linear-gradient(180deg, #f6f8fb 0%, #eef3f9 100%); }
+.ms-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.ms-hero h1 { font-size: clamp(36px, 4.4vw, 58px); }
+.ms-hero-figure { margin: 0; }
+.ms-hero-figure img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(13, 27, 42, .28); }
+.ms-hero-figure figcaption { margin-top: 10px; color: #5c6777; font-size: 13px; }
+.ms-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.ms-stats li { padding: 10px 16px; border: 1px solid #d8e0e9; border-radius: 10px; background: #fff; color: #4b5565; font-size: 14px; }
+.ms-stats strong { display: block; color: #183660; font-size: 22px; line-height: 1.1; }
+/* parts */
+.ms-part { margin: 64px 0 0 !important; color: #c9972f !important; font-size: 13px !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.guide-article h2.ms-part-title { margin-top: 6px; padding-bottom: 12px; border-bottom: 3px solid #183660; }
+.ms-takeaways { margin: 26px 0; padding: 22px 26px; border-radius: 10px; background: #183660; color: #fff; }
+.ms-takeaways strong { display: block; margin-bottom: 8px; color: #f2c25b; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.guide-article .ms-takeaways li { color: #e6edf6; font-size: 16px; }
+.ms-about { display: flex; gap: 16px; align-items: flex-start; margin: 34px 0 10px; padding: 20px 22px; border: 1px solid #dfe5ec; border-radius: 10px; background: #fff; }
+.ms-about img { flex: none; }
+.ms-about p { margin: 6px 0 0; font-size: 15px !important; }
+@media (max-width: 900px) { .ms-hero-grid { grid-template-columns: 1fr; gap: 28px; } }
