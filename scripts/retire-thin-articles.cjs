@@ -22,8 +22,6 @@ const retired = [
   "excel-skills-for-office-admins.html",
   "excel-vs-google-sheets-for-schools.html",
   "password-and-2fa-guide.html",
-  "phishing-awareness-training-nigeria.html",
-  "power-bi-for-business-reporting.html",
   "python-for-beginners-nigeria.html",
   "web-development-roadmap-nigeria.html",
 ];
@@ -78,8 +76,6 @@ const replacementLinks = new Map([
   ["excel-skills-for-office-admins.html", "excel-formulas-for-business-owners.html"],
   ["excel-vs-google-sheets-for-schools.html", "excel-for-school-administration.html"],
   ["password-and-2fa-guide.html", "school-ai-policy-template.html"],
-  ["phishing-awareness-training-nigeria.html", "school-ai-policy-template.html"],
-  ["power-bi-for-business-reporting.html", "sql-for-data-analysis-beginners-guide.html"],
   ["python-for-beginners-nigeria.html", "training.html"],
   ["web-development-roadmap-nigeria.html", "training.html"],
 ]);

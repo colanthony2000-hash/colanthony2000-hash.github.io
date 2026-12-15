@@ -21,6 +21,8 @@ const substantialResourcePages = [
   ["ai-topic-to-content-automation-google-sheets-gemini-telegram.html", 1800],
   ["ethical-hacking-lab-foundations.html", 1200],
   ["canva-for-beginners-professional-design-guide.html", 1200],
+  ["power-bi-for-business-reporting.html", 1200],
+  ["phishing-awareness-training-nigeria.html", 1200],
 ];
 const consolidatedNoindexPages = [
   ...[
