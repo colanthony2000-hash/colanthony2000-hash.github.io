@@ -45,6 +45,12 @@ document.addEventListener('click', (event) => {
       link_location: window.location.pathname
     });
   }
+  if (conversionEvent === 'outline_download') {
+    trackJeneconkEvent('outline_download', {
+      product_name: link.dataset.product || 'unspecified',
+      link_location: window.location.pathname
+    });
+  }
   if (conversionEvent === 'desk_card_request') {
     trackJeneconkEvent('desk_card_request', {
       link_location: window.location.pathname
